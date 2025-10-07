@@ -5,14 +5,14 @@ import { Menu, X, Download } from 'lucide-react';
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  
+
   const navLinks = [
     { href: '#features', label: 'Features' },
     { href: '#how-it-works', label: 'How It Works' },
     { href: '#about', label: 'About' },
     { href: '#testimonials', label: 'Testimonials' },
   ];
-  
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-lg border-b border-gray-200/50">
       <div className="container mx-auto px-4 md:px-6">
@@ -31,7 +31,7 @@ export function Navbar() {
             </div>
             <span className="text-foreground">Logic4Go</span>
           </motion.a>
-          
+
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
             {navLinks.map((link, index) => (
@@ -47,7 +47,7 @@ export function Navbar() {
               </motion.a>
             ))}
           </div>
-          
+
           {/* Desktop CTA */}
           <motion.div
             initial={{ opacity: 0, x: 20 }}
@@ -59,7 +59,7 @@ export function Navbar() {
               Download App
             </Button>
           </motion.div>
-          
+
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
@@ -70,7 +70,7 @@ export function Navbar() {
           </button>
         </div>
       </div>
-      
+
       {/* Mobile Menu */}
       <AnimatePresence>
         {isOpen && (
@@ -93,10 +93,16 @@ export function Navbar() {
                     {link.label}
                   </a>
                 ))}
-                <Button className="bg-[#4F46E5] hover:bg-[#4338CA] w-full mt-4">
-                  <Download className="mr-2 h-4 w-4" />
+                <a
+                  href="https://play.google.com/store/games?device"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-[#4F46E5] hover:bg-[#FFFFFFFF] text-white w-full mt-4 flex items-center justify-center py-2 rounded-lg"
+                >
+                  {/* <Download className="mr-2 h-4 w-4" /> */}
                   Download App
-                </Button>
+                </a>
+
               </div>
             </div>
           </motion.div>
